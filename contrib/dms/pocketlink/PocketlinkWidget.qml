@@ -553,8 +553,8 @@ PluginComponent {
 
     verticalBarPill: Component {
         Rectangle {
-            width: Theme.barIconSize(root.barThickness)
-            height: Math.max(Theme.barIconSize(root.barThickness), pillColumn.implicitHeight + (root.pillBattery ? 6 : 0))
+            implicitWidth: Theme.barIconSize(root.barThickness)
+            implicitHeight: Math.max(Theme.barIconSize(root.barThickness), pillColumn.implicitHeight + (root.pillBattery ? 6 : 0))
             radius: Theme.cornerRadius
             color: root.pluginPopoutVisible ? Theme.widgetBaseHoverColor : "transparent"
 
