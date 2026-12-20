@@ -280,6 +280,7 @@ object Clip {
  * shows the connection state and offers "Send clipboard".
  */
 class LinkService : Service() {
+    private val lounge by lazy { LoungeBinding(this) }
     private var unobserve: (() -> Unit)? = null
 
     override fun onBind(intent: Intent?) = null
@@ -292,6 +293,7 @@ class LinkService : Service() {
             getSystemService(NotificationManager::class.java).notify(Notifs.LINK_ID, build())
         }
         links.start()
+        lounge.start()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -307,6 +309,7 @@ class LinkService : Service() {
 
     override fun onDestroy() {
         unobserve?.invoke()
+        lounge.stop()
         super.onDestroy()
     }
 

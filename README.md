@@ -36,6 +36,16 @@ A phone can be paired with several computers.
   WebSocket frames, and serves them to file managers over WebDAV
   (`internal/davfs`).
 
+## Lounge TV alerts
+
+If Lounge Companion 0.5 or later is installed, Pocketlink's Android
+connection service can show approval and keyboard notifications from
+Companion. Tap to open Companion and review the current request.
+Companion owns the TV connection and biometric approval. The service
+receives only the alert type and timeout. No pairing with a TV desktop
+daemon is needed. Disable alerts in Companion under **App access** or
+mute **Lounge TV requests** in Pocketlink's Android notification settings.
+
 ## Install
 
 Arch Linux: [`pocketlink-git`](https://aur.archlinux.org/packages/pocketlink-git)

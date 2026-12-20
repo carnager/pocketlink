@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <permission android:name="io.github.carnager.pocketlink.BIND_LOUNGE" android:protectionLevel="signature" />
+    <uses-permission android:name="io.github.carnager.pocketlink.BIND_LOUNGE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Required by the connectedDevice foreground service type. -->
@@ -30,6 +32,7 @@
 
     <!-- Lets the notification filter list installed apps. -->
     <queries>
+        <package android:name="app.lounge.companion" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
